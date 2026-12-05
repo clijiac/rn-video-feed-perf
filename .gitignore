@@ -1,0 +1,23 @@
+# Dependencies & build
+node_modules/
+dist/
+build/
+coverage/
+.expo/
+.metro-health-check*
+
+# Local private working notes & reference docs (DO NOT submit/push)
+.local/
+AGENTS.md
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Heavy local E2E profiler binaries & generated Flashlight artifacts (rebuilt on demand)
+DemoApp/e2e/bin/
+DemoApp/e2e/artifacts/flashlight/
+DemoApp/e2e/artifacts/flashlight-html/

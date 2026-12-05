@@ -1,0 +1,301 @@
+{
+  "generatedAt": "2026-12-04T13:48:43.818Z",
+  "results": [
+    {
+      "mode": "baseline-native",
+      "label": "Orig Native (Part B)",
+      "timeline": {
+        "modeSwitchToVisibleMs": 428,
+        "likeActionLatencyMs": 877,
+        "followActionLatencyMs": 785,
+        "commentsRoundTripMs": 1191,
+        "navRoundTripMs": 0,
+        "scrollBurstDurationMs": 9466,
+        "totalScenarioMs": 13320
+      },
+      "gfx": {
+        "totalFrames": 285,
+        "jankyFrames": 79,
+        "jankyPercent": 27.72,
+        "weightedAvgFrameMs": 31.3,
+        "effectiveRenderFps": 31.9,
+        "p50Ms": 25,
+        "p90Ms": 53,
+        "p95Ms": 77,
+        "p99Ms": 121,
+        "gpuP50Ms": 12,
+        "gpuP90Ms": 22,
+        "gpuP95Ms": 25,
+        "gpuP99Ms": 4950,
+        "missedVsync": 13,
+        "slowUiThread": 43,
+        "slowBitmapUploads": 9,
+        "slowDrawCommands": 63,
+        "gpuTextureMb": 5.3
+      },
+      "memBefore": {
+        "totalPssMb": 147.8,
+        "totalRssMb": 323.7,
+        "nativeHeapMb": 35.8,
+        "javaHeapMb": 14.1,
+        "graphicsMb": 0,
+        "bitmapMb": 15.6,
+        "viewsCount": 196,
+        "webViewsCount": 0,
+        "avgSampleAvailable": true
+      },
+      "memAfter": {
+        "totalPssMb": 140.2,
+        "totalRssMb": 317.6,
+        "nativeHeapMb": 39.4,
+        "javaHeapMb": 18.3,
+        "graphicsMb": 0,
+        "bitmapMb": 23.3,
+        "viewsCount": 427,
+        "webViewsCount": 0,
+        "avgSampleAvailable": true
+      },
+      "inApp": {
+        "mode": "baseline-native",
+        "elapsedMs": 18184,
+        "jsFps": 55,
+        "maxJsFrameMs": 128.6,
+        "jsJankyFrames": 149,
+        "feedRenders": 18,
+        "mediaRenders": 24,
+        "ttffCount": 3,
+        "ttffAvgMs": 902,
+        "ttffP95Ms": 1619
+      },
+      "flashlight": {
+        "avgFps": 55.3,
+        "avgCpuPercent": 94.1,
+        "avgRamMb": 1229.5,
+        "sampleCount": 27,
+        "durationMs": 13208
+      }
+    },
+    {
+      "mode": "optimized-native",
+      "label": "Opt Native (Refactored)",
+      "timeline": {
+        "modeSwitchToVisibleMs": 423,
+        "likeActionLatencyMs": 770,
+        "followActionLatencyMs": 733,
+        "commentsRoundTripMs": 1152,
+        "navRoundTripMs": 1643,
+        "scrollBurstDurationMs": 10214,
+        "totalScenarioMs": 15524
+      },
+      "gfx": {
+        "totalFrames": 400,
+        "jankyFrames": 164,
+        "jankyPercent": 41,
+        "weightedAvgFrameMs": 22.9,
+        "effectiveRenderFps": 43.7,
+        "p50Ms": 18,
+        "p90Ms": 34,
+        "p95Ms": 42,
+        "p99Ms": 101,
+        "gpuP50Ms": 13,
+        "gpuP90Ms": 20,
+        "gpuP95Ms": 25,
+        "gpuP99Ms": 4950,
+        "missedVsync": 6,
+        "slowUiThread": 30,
+        "slowBitmapUploads": 3,
+        "slowDrawCommands": 140,
+        "gpuTextureMb": 57.2
+      },
+      "memBefore": {
+        "totalPssMb": 149.4,
+        "totalRssMb": 324,
+        "nativeHeapMb": 56.3,
+        "javaHeapMb": 28.2,
+        "graphicsMb": 0,
+        "bitmapMb": 102.8,
+        "viewsCount": 179,
+        "webViewsCount": 0,
+        "avgSampleAvailable": true
+      },
+      "memAfter": {
+        "totalPssMb": 187.3,
+        "totalRssMb": 364.2,
+        "nativeHeapMb": 87.7,
+        "javaHeapMb": 16.5,
+        "graphicsMb": 0,
+        "bitmapMb": 91.3,
+        "viewsCount": 329,
+        "webViewsCount": 0,
+        "avgSampleAvailable": true
+      },
+      "inApp": {
+        "mode": "optimized-native",
+        "elapsedMs": 19615,
+        "jsFps": 57,
+        "maxJsFrameMs": 202.9,
+        "jsJankyFrames": 115,
+        "feedRenders": 8,
+        "mediaRenders": 33,
+        "ttffCount": 4,
+        "ttffAvgMs": 1713,
+        "ttffP95Ms": 2592
+      },
+      "flashlight": {
+        "avgFps": 55.3,
+        "avgCpuPercent": 82.5,
+        "avgRamMb": 1360.8,
+        "sampleCount": 31,
+        "durationMs": 15443
+      }
+    },
+    {
+      "mode": "baseline-webview",
+      "label": "Orig WebView (Part B+C)",
+      "timeline": {
+        "modeSwitchToVisibleMs": 621,
+        "likeActionLatencyMs": 710,
+        "followActionLatencyMs": 719,
+        "commentsRoundTripMs": 1124,
+        "navRoundTripMs": 0,
+        "scrollBurstDurationMs": 12936,
+        "totalScenarioMs": 16492
+      },
+      "gfx": {
+        "totalFrames": 817,
+        "jankyFrames": 125,
+        "jankyPercent": 15.3,
+        "weightedAvgFrameMs": 28.6,
+        "effectiveRenderFps": 35,
+        "p50Ms": 26,
+        "p90Ms": 38,
+        "p95Ms": 48,
+        "p99Ms": 85,
+        "gpuP50Ms": 16,
+        "gpuP90Ms": 21,
+        "gpuP95Ms": 24,
+        "gpuP99Ms": 4950,
+        "missedVsync": 17,
+        "slowUiThread": 35,
+        "slowBitmapUploads": 0,
+        "slowDrawCommands": 116,
+        "gpuTextureMb": 6.3
+      },
+      "memBefore": {
+        "totalPssMb": 179.5,
+        "totalRssMb": 385.4,
+        "nativeHeapMb": 66.1,
+        "javaHeapMb": 27.8,
+        "graphicsMb": 0,
+        "bitmapMb": 158.2,
+        "viewsCount": 242,
+        "webViewsCount": 1,
+        "avgSampleAvailable": true
+      },
+      "memAfter": {
+        "totalPssMb": 163.2,
+        "totalRssMb": 377.8,
+        "nativeHeapMb": 50.7,
+        "javaHeapMb": 13.9,
+        "graphicsMb": 0,
+        "bitmapMb": 29.9,
+        "viewsCount": 216,
+        "webViewsCount": 1,
+        "avgSampleAvailable": true
+      },
+      "inApp": {
+        "mode": "baseline-webview",
+        "elapsedMs": 20768,
+        "jsFps": 55,
+        "maxJsFrameMs": 370.3,
+        "jsJankyFrames": 123,
+        "feedRenders": 18,
+        "mediaRenders": 24,
+        "ttffCount": 5,
+        "ttffAvgMs": 1221,
+        "ttffP95Ms": 2846
+      },
+      "flashlight": {
+        "avgFps": 55.9,
+        "avgCpuPercent": 88.7,
+        "avgRamMb": 1480.1,
+        "sampleCount": 33,
+        "durationMs": 16414
+      }
+    },
+    {
+      "mode": "optimized-webview",
+      "label": "Opt WebView (Part C)",
+      "timeline": {
+        "modeSwitchToVisibleMs": 645,
+        "likeActionLatencyMs": 1459,
+        "followActionLatencyMs": 723,
+        "commentsRoundTripMs": 1137,
+        "navRoundTripMs": 0,
+        "scrollBurstDurationMs": 12003,
+        "totalScenarioMs": 16323
+      },
+      "gfx": {
+        "totalFrames": 736,
+        "jankyFrames": 225,
+        "jankyPercent": 30.57,
+        "weightedAvgFrameMs": 33.7,
+        "effectiveRenderFps": 29.7,
+        "p50Ms": 31,
+        "p90Ms": 53,
+        "p95Ms": 65,
+        "p99Ms": 117,
+        "gpuP50Ms": 13,
+        "gpuP90Ms": 21,
+        "gpuP95Ms": 23,
+        "gpuP99Ms": 4950,
+        "missedVsync": 32,
+        "slowUiThread": 85,
+        "slowBitmapUploads": 9,
+        "slowDrawCommands": 203,
+        "gpuTextureMb": 52.8
+      },
+      "memBefore": {
+        "totalPssMb": 184.6,
+        "totalRssMb": 399.2,
+        "nativeHeapMb": 66.6,
+        "javaHeapMb": 29.7,
+        "graphicsMb": 0,
+        "bitmapMb": 158.2,
+        "viewsCount": 176,
+        "webViewsCount": 2,
+        "avgSampleAvailable": true
+      },
+      "memAfter": {
+        "totalPssMb": 211.7,
+        "totalRssMb": 427,
+        "nativeHeapMb": 99.8,
+        "javaHeapMb": 11.6,
+        "graphicsMb": 0,
+        "bitmapMb": 108.8,
+        "viewsCount": 167,
+        "webViewsCount": 3,
+        "avgSampleAvailable": true
+      },
+      "inApp": {
+        "mode": "optimized-webview",
+        "elapsedMs": 20873,
+        "jsFps": 51,
+        "maxJsFrameMs": 169,
+        "jsJankyFrames": 218,
+        "feedRenders": 8,
+        "mediaRenders": 33,
+        "ttffCount": 2,
+        "ttffAvgMs": 1932,
+        "ttffP95Ms": 2888
+      },
+      "flashlight": {
+        "avgFps": 51.6,
+        "avgCpuPercent": 136.1,
+        "avgRamMb": 1624.7,
+        "sampleCount": 33,
+        "durationMs": 16221
+      }
+    }
+  ]
+}

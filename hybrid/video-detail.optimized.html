@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      ASSUMPTION 1: The original snippet omits <!DOCTYPE html> and viewport meta,
+      which forces mobile WebViews into quirks/desktop-scaling mode (~980px layout)
+      and triggers layout reflows on first paint. Adding viewport-fit=cover ensures
+      predictable mobile WebView sizing from frame one.
+    -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Video Detail</title>
+
+    <!--
+      ASSUMPTION 2: Cover images and MP4 streams live on two distinct origins
+      (cdn.example.com and media.example.com). Preconnecting only these 2 critical
+      origins warms DNS + TCP + TLS handshakes early without opening excessive idle
+      sockets. `crossorigin` is included assuming CDN CORS headers allow it; omit
+      or match credentials mode if assets are fetched without CORS.
+      `dns-prefetch` acts as a lightweight fallback for older WebView engines.
+    -->
+    <link rel="preconnect" href="https://cdn.example.com" crossorigin />
+    <link rel="dns-prefetch" href="https://cdn.example.com" />
+    <link rel="preconnect" href="https://media.example.com" crossorigin />
+    <link rel="dns-prefetch" href="https://media.example.com" />
+
+    <!--
+      Prioritize the above-the-fold cover image (LCP candidate) before the browser
+      discovers the <video> tag so slow networks render visual content immediately.
+    -->
+    <link
+      rel="preload"
+      as="image"
+      href="https://cdn.example.com/covers/video-1.jpg"
+      fetchpriority="high"
+    />
+
+    <!--
+      Inline minimal critical CSS to avoid render-blocking external stylesheet round
+      trips inside a mobile WebView, while reserving an explicit 9:16 box to prevent CLS.
+      ASSUMPTION 3: Short-form mobile video uses a 9:16 portrait aspect ratio (720x1280).
+    -->
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+        color: #fff;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          sans-serif;
+      }
+      .stage {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .media-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        background: #111;
+        overflow: hidden;
+      }
+      .media-frame > img,
+      .media-frame > video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .media-frame > img {
+        z-index: 1;
+        pointer-events: none;
+      }
+      .media-frame > video {
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <div class="media-frame">
+        <!--
+          Keep explicit intrinsic dimensions (`width`/`height`), `fetchpriority="high"`,
+          and async decoding so the cover paints quickly without shifting layout.
+        -->
+        <img
+          src="https://cdn.example.com/covers/video-1.jpg"
+          alt="Video cover preview"
+          width="720"
+          height="1280"
+          fetchpriority="high"
+          decoding="async"
+        />
+
+        <!--
+          ASSUMPTION 4: `preload="metadata"` fetches duration/dimensions without greedily
+          downloading MBs of MP4 segments that would starve the cover image on slow networks.
+          In extremely data-sensitive flows or non-autoplay detail views, switching to
+          `preload="none"` is an easy trade-off (saves bytes at the cost of a small
+          startup delay when tapping play).
+          `playsinline` keeps playback inline inside iOS WKWebView (requires native
+          `allowsInlineMediaPlayback = true` on iOS). In production, adaptive HLS/DASH
+          streams should replace single monolithic MP4 URLs.
+        -->
+        <video
+          poster="https://cdn.example.com/covers/video-1.jpg"
+          preload="metadata"
+          playsinline
+          controls
+          width="720"
+          height="1280"
+        >
+          <source
+            src="https://media.example.com/videos/video-1.mp4"
+            type="video/mp4"
+          />
+          Your WebView does not support HTML5 video playback.
+        </video>
+      </div>
+    </main>
+  </body>
+</html>
